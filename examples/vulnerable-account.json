@@ -1,0 +1,471 @@
+{
+  "UserDetailList": [
+    {
+      "UserName": "break-glass",
+      "UserId": "AIDABREAKGLASS",
+      "Arn": "arn:aws:iam::111122223333:user/break-glass",
+      "Path": "/",
+      "GroupList": [
+        "admins"
+      ],
+      "UserPolicyList": [],
+      "AttachedManagedPolicies": []
+    },
+    {
+      "UserName": "dev-alice",
+      "UserId": "AIDADEVALICE",
+      "Arn": "arn:aws:iam::111122223333:user/dev-alice",
+      "Path": "/",
+      "GroupList": [
+        "developers"
+      ],
+      "UserPolicyList": [
+        {
+          "PolicyName": "deploy-lambdas",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "iam:PassRole",
+                "Resource": "arn:aws:iam::111122223333:role/lambda-deployer"
+              },
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "lambda:CreateFunction",
+                  "lambda:InvokeFunction"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    },
+    {
+      "UserName": "ci-bot",
+      "UserId": "AIDACIBOT",
+      "Arn": "arn:aws:iam::111122223333:user/ci-bot",
+      "Path": "/",
+      "GroupList": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "rotate-keys",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "iam:CreateAccessKey",
+                  "iam:ListAccessKeys"
+                ],
+                "Resource": "arn:aws:iam::111122223333:user/*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    },
+    {
+      "UserName": "intern-bob",
+      "UserId": "AIDAINTERNBOB",
+      "Arn": "arn:aws:iam::111122223333:user/intern-bob",
+      "Path": "/",
+      "GroupList": [],
+      "UserPolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "intern-policy",
+          "PolicyArn": "arn:aws:iam::111122223333:policy/intern-policy"
+        }
+      ]
+    },
+    {
+      "UserName": "helpdesk-frank",
+      "UserId": "AIDAHELPDESKFRAN",
+      "Arn": "arn:aws:iam::111122223333:user/helpdesk-frank",
+      "Path": "/",
+      "GroupList": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "group-admin",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "iam:AddUserToGroup",
+                  "iam:ListGroups"
+                ],
+                "Resource": "arn:aws:iam::111122223333:group/*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    },
+    {
+      "UserName": "analyst-dave",
+      "UserId": "AIDAANALYSTDAVE",
+      "Arn": "arn:aws:iam::111122223333:user/analyst-dave",
+      "Path": "/",
+      "GroupList": [
+        "developers"
+      ],
+      "UserPolicyList": [
+        {
+          "PolicyName": "pipeline",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "sts:AssumeRole",
+                "Resource": "arn:aws:iam::111122223333:role/data-pipeline"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    },
+    {
+      "UserName": "ops-erin",
+      "UserId": "AIDAOPSERIN",
+      "Arn": "arn:aws:iam::111122223333:user/ops-erin",
+      "Path": "/",
+      "GroupList": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "launch-web",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "ec2:RunInstances",
+                  "iam:PassRole"
+                ],
+                "Resource": "*",
+                "Condition": {
+                  "Bool": {
+                    "aws:MultiFactorAuthPresent": "true"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    },
+    {
+      "UserName": "contractor-carol",
+      "UserId": "AIDACONTRACTORCA",
+      "Arn": "arn:aws:iam::111122223333:user/contractor-carol",
+      "Path": "/",
+      "GroupList": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "self-service",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "iam:PutUserPolicy",
+                  "s3:*"
+                ],
+                "Resource": [
+                  "*"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "PermissionsBoundary": {
+        "PermissionsBoundaryType": "Policy",
+        "PermissionsBoundaryArn": "arn:aws:iam::111122223333:policy/contractor-boundary"
+      }
+    },
+    {
+      "UserName": "auditor",
+      "UserId": "AIDAAUDITOR",
+      "Arn": "arn:aws:iam::111122223333:user/auditor",
+      "Path": "/",
+      "GroupList": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "read-only",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "iam:Get*",
+                  "iam:List*",
+                  "s3:List*"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    }
+  ],
+  "GroupDetailList": [
+    {
+      "GroupName": "admins",
+      "Arn": "arn:aws:iam::111122223333:group/admins",
+      "Path": "/",
+      "GroupPolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "AdministratorAccess",
+          "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+        }
+      ]
+    },
+    {
+      "GroupName": "developers",
+      "Arn": "arn:aws:iam::111122223333:group/developers",
+      "Path": "/",
+      "GroupPolicyList": [
+        {
+          "PolicyName": "dev-read",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:GetObject",
+                  "logs:*",
+                  "cloudwatch:Get*"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    }
+  ],
+  "RoleDetailList": [
+    {
+      "RoleName": "OrganizationAdmin",
+      "RoleId": "AROAORGANIZATION",
+      "Arn": "arn:aws:iam::111122223333:role/OrganizationAdmin",
+      "Path": "/",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::111122223333:user/break-glass"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "AdministratorAccess",
+          "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+        }
+      ],
+      "InstanceProfileList": []
+    },
+    {
+      "RoleName": "lambda-deployer",
+      "RoleId": "AROALAMBDADEPLOY",
+      "Arn": "arn:aws:iam::111122223333:role/lambda-deployer",
+      "Path": "/",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "lambda.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "self-manage",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "iam:AttachRolePolicy",
+                  "logs:*"
+                ],
+                "Resource": [
+                  "arn:aws:iam::111122223333:role/lambda-deployer",
+                  "*"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "InstanceProfileList": []
+    },
+    {
+      "RoleName": "data-pipeline",
+      "RoleId": "AROADATAPIPELINE",
+      "Arn": "arn:aws:iam::111122223333:role/data-pipeline",
+      "Path": "/",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::111122223333:root"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "trust-admin",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "iam:UpdateAssumeRolePolicy",
+                  "iam:GetRole"
+                ],
+                "Resource": "arn:aws:iam::111122223333:role/*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "InstanceProfileList": []
+    },
+    {
+      "RoleName": "web-server",
+      "RoleId": "AROAWEBSERVER",
+      "Arn": "arn:aws:iam::111122223333:role/web-server",
+      "Path": "/",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "ec2.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "self-tune",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "iam:PutRolePolicy",
+                "Resource": "arn:aws:iam::111122223333:role/web-server"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "InstanceProfileList": [
+        {
+          "InstanceProfileName": "web-server",
+          "Arn": "arn:aws:iam::111122223333:instance-profile/web-server"
+        }
+      ]
+    }
+  ],
+  "Policies": [
+    {
+      "PolicyName": "intern-policy",
+      "Arn": "arn:aws:iam::111122223333:policy/intern-policy",
+      "DefaultVersionId": "v1",
+      "AttachmentCount": 1,
+      "PolicyVersionList": [
+        {
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:ListBucket",
+                  "iam:CreatePolicyVersion"
+                ],
+                "Resource": [
+                  "*"
+                ]
+              }
+            ]
+          },
+          "VersionId": "v1",
+          "IsDefaultVersion": true
+        }
+      ]
+    },
+    {
+      "PolicyName": "contractor-boundary",
+      "Arn": "arn:aws:iam::111122223333:policy/contractor-boundary",
+      "DefaultVersionId": "v1",
+      "AttachmentCount": 1,
+      "PolicyVersionList": [
+        {
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "s3:*",
+                "Resource": "*"
+              },
+              {
+                "Effect": "Allow",
+                "Action": "iam:PutUserPolicy",
+                "Resource": "arn:aws:iam::111122223333:user/${aws:username}"
+              }
+            ]
+          },
+          "VersionId": "v1",
+          "IsDefaultVersion": true
+        }
+      ]
+    }
+  ]
+}
