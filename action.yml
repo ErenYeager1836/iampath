@@ -56,6 +56,9 @@ runs:
         echo "exit=$code" >> "$GITHUB_OUTPUT"
         echo "sarif-file=$sarif" >> "$GITHUB_OUTPUT"
         iampath "${flags[@]}" --no-color "$IP_SNAPSHOT"
+        # The exit code is recorded above and enforced by the last step. This step itself must
+        # succeed, otherwise the SARIF upload after it would be skipped exactly when a gate trips.
+        exit 0
     - name: Upload SARIF
       if: inputs.upload-sarif == 'true' && steps.analyse.outputs.exit != '2'
       uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063 # v3

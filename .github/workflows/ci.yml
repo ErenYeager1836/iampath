@@ -33,6 +33,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - name: The analyse step must always exit 0, or the SARIF upload after it is skipped when a gate trips
+        run: |
+          python3 - <<'PY'
+          lines = [l.strip() for l in open("action.yml").read().splitlines() if l.strip()]
+          i = next(n for n, l in enumerate(lines) if l == "- name: Upload SARIF")
+          assert lines[i - 1] == "exit 0", f"the analyse step ends with {lines[i - 1]!r}"
+          print("analyse step ends with exit 0")
+          PY
       - name: Analyse the vulnerable account with a gate; the action must fail and write SARIF
         id: gate
         uses: ./
