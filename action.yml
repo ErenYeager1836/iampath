@@ -2,7 +2,7 @@ name: iampath AWS IAM Attack Paths
 description: "Find AWS IAM privilege-escalation paths to admin in an account export, with SARIF for code scanning."
 author: ErenYeager1836
 branding:
-  icon: key
+  icon: lock
   color: yellow
 
 inputs:
