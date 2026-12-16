@@ -104,6 +104,36 @@ iampath examples/vulnerable-account.json
 | `passrole-codebuild` | `iam:PassRole` + `codebuild:CreateProject` + `codebuild:StartBuild` | T1548.005 |
 | `passrole-sagemaker` | `iam:PassRole` + `sagemaker:CreateNotebookInstance` + presigned URL | T1548.005 |
 
+## GitHub Action
+
+```yaml
+permissions:
+  contents: read
+  security-events: write   # lets the action upload findings to code scanning
+
+jobs:
+  iampath:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # produce the export with read-only credentials, for example via OIDC:
+      #   aws iam get-account-authorization-details > account.json
+      - uses: ErenYeager1836/iampath@v0
+        with:
+          snapshot: account.json
+          fail-on: high
+```
+
+| Input | Default | Purpose |
+|---|---|---|
+| `snapshot` | required | Output of `aws iam get-account-authorization-details`, saved as JSON |
+| `fail-on` | | Fail the job at or above `low`, `medium`, `high` or `critical`; empty never fails on findings |
+| `start` | | Only analyse paths starting at this user or role |
+| `upload-sarif` | `true` | Upload to code scanning (needs `security-events: write`) |
+
+Outputs: `sarif-file` and `exit-code`. The account export contains your IAM configuration,
+so keep it out of public repositories and artifacts.
+
 ## How it works
 
 ```

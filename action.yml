@@ -1,0 +1,72 @@
+name: iampath AWS IAM Attack Paths
+description: "Find AWS IAM privilege-escalation paths to admin in an account export, with SARIF for code scanning."
+author: ErenYeager1836
+branding:
+  icon: key
+  color: yellow
+
+inputs:
+  snapshot:
+    description: Output of "aws iam get-account-authorization-details" saved as JSON
+    required: true
+  fail-on:
+    description: Fail the job when a path at or above this severity exists (low, medium, high, critical); empty never fails on findings
+    default: ""
+  start:
+    description: Only analyse paths starting at this user or role (name or ARN)
+    default: ""
+  upload-sarif:
+    description: Upload results to GitHub code scanning; needs the security-events write permission ("true" or "false")
+    default: "true"
+
+outputs:
+  sarif-file:
+    description: Path of the SARIF report
+    value: ${{ steps.analyse.outputs.sarif-file }}
+  exit-code:
+    description: Exit code of iampath (0 ok, 1 a path reached fail-on, 2 error)
+    value: ${{ steps.analyse.outputs.exit }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+      with:
+        python-version: "3.12"
+    - name: Install iampath
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: pip install "$ACTION_PATH"
+    - name: Analyse
+      id: analyse
+      shell: bash
+      env:
+        IP_SNAPSHOT: ${{ inputs.snapshot }}
+        IP_FAIL: ${{ inputs.fail-on }}
+        IP_START: ${{ inputs.start }}
+      run: |
+        set +e
+        flags=()
+        [ -n "$IP_FAIL" ] && flags+=(--fail-on "$IP_FAIL")
+        [ -n "$IP_START" ] && flags+=(--from "$IP_START")
+        sarif="$RUNNER_TEMP/iampath.sarif"
+        iampath "${flags[@]}" -f sarif -o "$sarif" "$IP_SNAPSHOT"
+        code=$?
+        echo "exit=$code" >> "$GITHUB_OUTPUT"
+        echo "sarif-file=$sarif" >> "$GITHUB_OUTPUT"
+        iampath "${flags[@]}" --no-color "$IP_SNAPSHOT"
+    - name: Upload SARIF
+      if: inputs.upload-sarif == 'true' && steps.analyse.outputs.exit != '2'
+      uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063 # v3
+      with:
+        sarif_file: ${{ steps.analyse.outputs.sarif-file }}
+        category: iampath
+    - name: Fail the job
+      if: steps.analyse.outputs.exit != '0'
+      shell: bash
+      env:
+        IAMPATH_EXIT: ${{ steps.analyse.outputs.exit }}
+      run: |
+        echo "::error::iampath exited with code $IAMPATH_EXIT"
+        exit 1
